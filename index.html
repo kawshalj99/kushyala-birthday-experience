@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090B1A">
+    <meta name="description" content="A special birthday celebration for Uncle Kushyala Srilal.">
+
+    <title>Happy Birthday, Uncle Kushyala!</title>
+
+    <!-- Google Fonts: English and Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background decoration -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
+
+            <a href="#home" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>Kushyala's Day</span>
+            </a>
+
+            <div class="nav-right">
+                <a href="#home" class="nav-link" data-i18n="navHome">
+                    Home
+                </a>
+
+                <div class="language-switch" aria-label="Choose language">
+                    <button class="language-button active"
+                            type="button"
+                            data-language="en"
+                            aria-pressed="true">
+                        EN
+                    </button>
+
+                    <button class="language-button"
+                            type="button"
+                            data-language="si"
+                            aria-pressed="false">
+                        සිං
+                    </button>
+                </div>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Birthday welcome section -->
+        <section class="hero container" id="home">
+            <!-- Animated golden particles -->
+            <canvas
+                class="particle-canvas"
+                id="particleCanvas"
+                aria-hidden="true">
+            </canvas>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    <span data-i18n="eyebrow">A SPECIAL DAY FOR SOMEONE SPECIAL</span>
+                    <span class="eyebrow-line"></span>
+                </div>
+
+                <p class="hero-intro" data-i18n="greeting">
+                    With love and warm wishes
+                </p>
+
+                <h1 class="hero-title">
+                    <span data-i18n="happy">Happy Birthday</span>
+                    <span class="name-highlight">Kushyala</span>
+                    <span class="hero-subtitle" data-i18n="uncle">Uncle Srilal</span>
+                </h1>
+
+                <p class="hero-description" data-i18n="heroDescription">
+                    Today is all about celebrating you, the beautiful memories
+                    we've shared, and the wonderful person you are.
+                </p>
+
+                <div class="birthday-date">
+                    <span class="date-star">✦</span>
+                    <span data-i18n="birthdayDate">DECEMBER 07, 2026</span>
+                    <span class="date-star">✦</span>
+                </div>
+
+                <a href="#experience" class="primary-button">
+                    <span data-i18n="enterButton">Explore Your Celebration</span>
+                    <span class="button-arrow">→</span>
+                </a>
+
+                <p class="hero-footer-text" data-i18n="madeWithLove">
+                    Made with love, especially for you
+                </p>
+
+            </div>
+
+            <!-- Decorative birthday artwork -->
+            <div class="hero-art" aria-hidden="true">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="art-center">
+                    <span class="art-star star-one">✦</span>
+                    <span class="art-star star-two">✧</span>
+                    <span class="art-star star-three">✦</span>
+
+                    <div class="art-circle">
+                        <span class="art-cake">🎂</span>
+                    </div>
+
+                    <span class="art-caption">A DAY TO CELEBRATE</span>
+                </div>
+
+                <span class="floating-star floating-one">✦</span>
+                <span class="floating-star floating-two">✧</span>
+                <span class="floating-star floating-three">✦</span>
+
+            </div>
+
+            <div class="scroll-indicator" aria-hidden="true">
+                <span></span>
+                <p data-i18n="scrollText">SCROLL TO EXPLORE</p>
+            </div>
+
+        </section>
+
+        <!-- Experience introduction -->
+        <section class="experience-section section-padding" id="experience">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="section-label" data-i18n="sectionLabel">
+                        A LITTLE SOMETHING FOR YOU
+                    </p>
+
+                    <h2 data-i18n="sectionTitle">
+                        Your Special Celebration
+                    </h2>
+
+                    <p class="section-description" data-i18n="sectionDescription">
+                        A little collection of love, memories and wishes,
+                        created especially for your birthday.
+                    </p>
+                </div>
+
+                
+                
+<div class="feature-grid">
+
+    <!-- Birthday Cake -->
+    <a href="#birthday-cake" class="feature-card">
+        <div class="feature-icon cake-icon">🎂</div>
+
+        <h3 data-i18n="cakeTitle">Make a Wish</h3>
+
+        <p data-i18n="cakeDescription">
+            A special birthday cake is waiting for you.
+        </p>
+
+        <span class="feature-status" data-i18n="availableNow">
+            READY TO EXPLORE
+        </span>
+
+        <span class="feature-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <!-- Portrait Gallery -->
+    <a href="#memories" class="feature-card">
+        <div class="feature-icon memory-icon">📸</div>
+
+        <h3 data-i18n="memoryTitle">Portrait Gallery</h3>
+
+        <p data-i18n="memoryDescription">
+            A collection of wonderful portraits celebrating you.
+        </p>
+
+        <span class="feature-status" data-i18n="availableNow">
+            READY TO EXPLORE
+        </span>
+
+        <span class="feature-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <!-- Birthday Letter -->
+    <a href="#birthday-letter" class="feature-card">
+        <div class="feature-icon letter-icon">💌</div>
+
+        <h3 data-i18n="letterTitle">A Special Message</h3>
+
+        <p data-i18n="letterDescription">
+            A heartfelt birthday message created especially for you.
+        </p>
+
+        <span class="feature-status" data-i18n="availableNow">
+            READY TO EXPLORE
+        </span>
+
+        <span class="feature-arrow" aria-hidden="true">↗</span>
+    </a>
+
+</div>
+
+
+
+            </div>
+
+        </section>
+
+
+<!-- =====================================
+     INTERACTIVE 3D BIRTHDAY CAKE
+====================================== -->
+
+<section class="cake-section section-padding" id="birthday-cake">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label" data-i18n="cakeSectionLabel">
+                YOUR BIRTHDAY SURPRISE
+            </p>
+
+            <h2 data-i18n="cakeSectionTitle">
+                Make a Birthday Wish
+            </h2>
+
+            <p class="section-description" data-i18n="cakeSectionDescription">
+                Close your eyes, make a wish and let the celebration begin.
+            </p>
+        </div>
+
+        <!-- 3D cake display -->
+        <div class="cake-stage">
+
+            <div class="cake-loading" id="cakeLoading">
+                <span class="loading-spinner"></span>
+                <p data-i18n="cakeLoading">Preparing your birthday cake...</p>
+            </div>
+
+            <div
+                id="cakeCanvas"
+                class="cake-canvas"
+                role="img"
+                aria-label="Interactive three-dimensional birthday cake">
+            </div>
+
+        </div>
+
+        <!-- Cake controls -->
+        <div class="cake-controls">
+
+            <p class="cake-instruction" id="cakeInstruction" data-i18n="cakeInstruction">
+                Your special birthday cake is ready!
+            </p>
+
+            <button
+                type="button"
+                id="wishButton"
+                class="wish-button">
+
+                <span class="wish-button-icon">✨</span>
+                <span data-i18n="wishButton">Make a Wish</span>
+
+            </button>
+
+            <button
+                type="button"
+                id="relightButton"
+                class="relight-button"
+                hidden>
+
+                <span data-i18n="relightButton">Light the Candles Again</span>
+
+            </button>
+
+            <div
+                id="birthdayWish"
+                class="birthday-wish"
+                aria-live="polite"
+                hidden>
+
+                <span class="wish-decoration">✦</span>
+
+                <h3 data-i18n="wishTitle">
+                    Happy Birthday!
+                </h3>
+
+                <p data-i18n="wishMessage">
+                    May all your wishes come true. Wishing you happiness,
+                    good health and beautiful memories!
+                </p>
+
+                <span class="wish-decoration">✦</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PHASE 5 - FAMILY MEMORY BOOK
+====================================== -->
+
+<section class="memory-section section-padding" id="memories">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <p class="section-label" data-i18n="memorySectionLabel">
+                MOMENTS TO REMEMBER
+            </p>
+
+            <h2 data-i18n="memorySectionTitle">
+                A Collection of Wonderful Moments
+            </h2>
+
+            <p class="section-description" data-i18n="memorySectionDescription">
+                Every photograph tells a story. Here are some special moments
+                we have shared together.
+            </p>
+
+        </div>
+
+        <!-- Photo gallery -->
+        <div class="memory-grid" id="memoryGrid">
+
+            <!-- Photo 1 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 1"
+                    data-photo-index="0">
+
+                    <img
+                        src="assets/images/memory-1.jpg"
+                        alt="A special family memory"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">01</span>
+                    <h3 data-i18n="memoryCaption1">A Distinguished Presence</h3>
+                    <p data-i18n="memoryDescription1">Some people make every moment more special simply by being themselves.
+                        
+                    </p>
+                </div>
+
+            </article>
+
+            <!-- Photo 2 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 2"
+                    data-photo-index="1">
+
+                    <img
+                        src="assets/images/memory-2.jpg"
+                        alt="A memorable family occasion"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">02</span>
+                    <h3 data-i18n="memoryCaption2">A Smile to Remember</h3>
+                    <p data-i18n="memoryDescription2">A genuine smile that brings warmth and happiness.</p>
+                </div>
+
+            </article>
+
+            <!-- Photo 3 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 3"
+                    data-photo-index="2">
+
+                    <img
+                        src="assets/images/memory-3.jpg"
+                        alt="A treasured family photograph"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">03</span>
+                    <h3 data-i18n="memoryCaption3">Moments of Elegance</h3>
+                    <p data-i18n="memoryDescription3">Celebrating the confidence and grace that make you unique.</p>
+                </div>
+
+            </article>
+
+            <!-- Photo 4 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 3"
+                    data-photo-index="3">
+
+                    <img
+                        src="assets/images/memory-4.jpg"
+                        alt="A treasured family photograph"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">04</span>
+                    <h3 data-i18n="memoryCaption4">A Life of Purpose</h3>
+                    <p data-i18n="memoryDescription4">Every chapter brings new experiences and achievements.</p>
+                </div>
+
+            </article>
+
+            <!-- Photo 5 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 3"
+                    data-photo-index="4">
+
+                    <img
+                        src="assets/images/memory-5.jpg"
+                        alt="A treasured family photograph"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">05</span>
+                    <h3 data-i18n="memoryCaption5">Confidence & Character</h3>
+                    <p data-i18n="memoryDescription5">A reflection of strength, wisdom and individuality.</p>
+                </div>
+
+            </article>
+
+            <!-- Photo 6 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 3"
+                    data-photo-index="5">
+
+                    <img
+                        src="assets/images/memory-6.jpeg"
+                        alt="A treasured family photograph"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">06</span>
+                    <h3 data-i18n="memoryCaption6">Simply Unforgettable</h3>
+                    <p data-i18n="memoryDescription6">Some personalities leave a lasting impression.</p>
+                </div>
+
+            </article>
+
+            <!-- Photo 7 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 3"
+                    data-photo-index="6">
+
+                    <img
+                        src="assets/images/memory-7.jpg"
+                        alt="A treasured family photograph"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">07</span>
+                    <h3 data-i18n="memoryCaption7">A Timeless Portrait</h3>
+                    <p data-i18n="memoryDescription7">A special portrait of someone worth celebrating.</p>
+                </div>
+
+            </article>
+
+            <!-- Photo 8 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 3"
+                    data-photo-index="7">
+
+                    <img
+                        src="assets/images/memory-8.jpg"
+                        alt="A treasured family photograph"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">08</span>
+                    <h3 data-i18n="memoryCaption8">Celebrating You</h3>
+                    <p data-i18n="memoryDescription8">Today is all about honouring the wonderful person you are.</p>
+                </div>
+
+            </article>
+
+            <!-- Photo 9 -->
+            <article class="memory-card">
+
+                <button
+                    class="memory-image-button"
+                    type="button"
+                    aria-label="Open family photograph 3"
+                    data-photo-index="8">
+
+                    <img
+                        src="assets/images/memory-9.jpeg"
+                        alt="A treasured family photograph"
+                        loading="lazy">
+
+                    <span class="photo-zoom">↗</span>
+
+                </button>
+
+                <div class="memory-caption">
+                    <span class="memory-number">09</span>
+                    <h3 data-i18n="memoryCaption9">A Star Worth Celebrating</h3>
+                    <p data-i18n="memoryDescription9">Wishing you countless reasons to smile today and always.</p>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="memory-footer">
+            <span>✦</span>
+            <p data-i18n="memoryClosing">
+                The best gift is the memories we share.
+            </p>
+            <span>✦</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PHASE 6 - PERSONAL BIRTHDAY LETTER
+====================================== -->
+<section class="letter-section section-padding" id="birthday-letter">
+    <div class="container">
+        <div class="section-heading">
+            <p class="section-label" data-i18n="letterSectionLabel">A MESSAGE FROM THE HEART</p>
+            <h2 data-i18n="letterSectionTitle">A Letter Just for You</h2>
+            <p class="section-description" data-i18n="letterSectionDescription">
+                A few heartfelt words to make your special day even more memorable.
+            </p>
+        </div>
+
+        <div class="letter-envelope-wrap">
+            <div class="letter-envelope" id="letterEnvelope">
+                <div class="envelope-flap" aria-hidden="true"></div>
+                <div class="envelope-front" aria-hidden="true"></div>
+                <div class="wax-seal" aria-hidden="true">✦</div>
+                <button class="letter-open-button" id="letterOpenButton"
+                    type="button" aria-expanded="false" aria-controls="letterPaper">
+                    <span class="letter-button-icon" aria-hidden="true">✉</span>
+                    <span data-i18n="openLetter">Open Your Letter</span>
+                </button>
+            </div>
+
+            <article class="letter-paper" id="letterPaper" aria-hidden="true">
+                <div class="letter-paper-inner">
+                    <div class="letter-ornament" aria-hidden="true">✦</div>
+                    <p class="letter-greeting" data-i18n="letterGreeting">Dear Uncle Kushyala Srilal,</p>
+                    <p data-i18n="letterParagraph1">Wishing you a wonderful birthday filled with happiness, good health, love and countless beautiful moments.</p>
+                    <p data-i18n="letterParagraph2">May every new day bring you success, peace and endless reasons to smile. May your journey ahead be filled with exciting opportunities, unforgettable experiences and precious memories.</p>
+                    <p data-i18n="letterParagraph3">Today is a special day to celebrate you and the wonderful person you are.</p>
+                    <p class="letter-signoff" data-i18n="letterSignoff">With lots of love and warm wishes!</p>
+                    <h3 data-i18n="letterHappyBirthday">Happy Birthday!</h3>
+                    <div class="letter-ornament" aria-hidden="true">✦</div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+    <!-- =====================================
+        FULL-SCREEN PHOTO VIEWER
+    ====================================== -->
+
+    <div
+        class="photo-viewer"
+        id="photoViewer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Portrait photograph viewer"
+        aria-hidden="true"
+        hidden>
+
+        <button
+            class="viewer-close"
+            id="viewerClose"
+            type="button"
+            aria-label="Close photo viewer">
+            &times;
+        </button>
+
+        <button
+            class="viewer-nav viewer-previous"
+            id="viewerPrevious"
+            type="button"
+            aria-label="Previous photograph">
+            &#10094;
+        </button>
+
+        <div class="viewer-content">
+
+            <img
+                id="viewerImage"
+                src=""
+                alt="Expanded portrait photograph">
+
+            <div class="viewer-caption">
+                <h3 id="viewerTitle"></h3>
+                <p id="viewerDescription"></p>
+            </div>
+
+            <p class="viewer-counter" id="viewerCounter">1 / 3</p>
+
+        </div>
+
+        <button
+            class="viewer-nav viewer-next"
+            id="viewerNext"
+            type="button"
+            aria-label="Next photograph">
+            &#10095;
+        </button>
+
+    </div>
+
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footerText">
+                Made with love for Uncle Kushyala Srilal
+            </p>
+            <span>✦</span>
+            <p class="footer-year">2026</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="script.js"></script>
+
+    <div class="page-transition" aria-hidden="true"></div>
+
+</body>
+</html>

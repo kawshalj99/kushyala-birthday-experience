@@ -1,0 +1,2044 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --background: #090B1A;
+    --background-light: #101329;
+    --card-background: rgba(255, 255, 255, 0.045);
+
+    --gold: #E8BE75;
+    --gold-light: #F5DCA8;
+
+    --white: #FFFFFF;
+    --text-light: #C3C5D3;
+    --text-muted: #85899F;
+
+    --border: rgba(232, 190, 117, 0.19);
+
+    --font-main: "DM Sans", "Noto Sans Sinhala", sans-serif;
+    --font-heading: "Playfair Display", "Noto Sans Sinhala", serif;
+
+    --container-width: 1120px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+
+    background: var(--background);
+    color: var(--white);
+
+    font-family: var(--font-main);
+    line-height: 1.6;
+
+    position: relative;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+.container {
+    width: min(100% - 36px, var(--container-width));
+    margin-inline: auto;
+}
+
+.section-padding {
+    padding-block: 80px;
+}
+
+
+/* =========================================
+   2. BACKGROUND DECORATIONS
+========================================= */
+
+.background-glow {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    top: 100px;
+    left: -150px;
+    background: #7652C8;
+}
+
+.glow-two {
+    right: -150px;
+    top: 450px;
+    background: #C58B43;
+}
+
+
+/* =========================================
+   3. HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(9, 11, 26, 0.82);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.brand-icon {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-link {
+    color: var(--text-light);
+    font-size: 13px;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--gold);
+}
+
+.language-switch {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.language-button {
+    min-width: 39px;
+    min-height: 36px;
+
+    padding: 5px 9px;
+    border: none;
+    border-radius: 25px;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+.language-button.active {
+    background: var(--gold);
+    color: #171321;
+}
+
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 720px;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding-top: 65px;
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: fade-up 1s ease both;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-bottom: 24px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.eyebrow-line {
+    width: 25px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-intro {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: var(--font-heading);
+    font-size: clamp(35px, 9vw, 70px);
+    font-weight: 500;
+    line-height: 1.18;
+}
+
+.name-highlight {
+    margin-top: 5px;
+
+    color: var(--gold);
+    font-size: clamp(48px, 12vw, 90px);
+    font-weight: 600;
+
+    background: linear-gradient(
+        120deg,
+        #F7E3B7,
+        #D8A85F,
+        #F8DFA9
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    margin-top: 8px;
+    color: var(--text-light);
+    font-family: var(--font-main);
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.hero-description {
+    max-width: 510px;
+    margin: 25px auto 0;
+
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.birthday-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    margin-top: 28px;
+
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.date-star {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.primary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 52px;
+    margin-top: 35px;
+    padding: 13px 25px;
+
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+
+    background: linear-gradient(
+        120deg,
+        #E7BD76,
+        #F2D9A6
+    );
+
+    color: #171321;
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 8px 30px rgba(232, 190, 117, 0.12);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(232, 190, 117, 0.23);
+}
+
+.button-arrow {
+    font-size: 19px;
+}
+
+.hero-footer-text {
+    margin-top: 17px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   5. DECORATIVE HERO ARTWORK
+========================================= */
+
+.hero-art {
+    width: 230px;
+    height: 230px;
+    margin-top: 55px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.art-center {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.art-circle {
+    width: 125px;
+    height: 125px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(232, 190, 117, 0.6);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(232, 190, 117, 0.18),
+        rgba(232, 190, 117, 0.02)
+    );
+
+    box-shadow:
+        0 0 35px rgba(232, 190, 117, 0.12),
+        inset 0 0 30px rgba(232, 190, 117, 0.08);
+}
+
+.art-cake {
+    font-size: 62px;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.3));
+}
+
+.art-caption {
+    margin-top: 16px;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(232, 190, 117, 0.2);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 185px;
+    height: 185px;
+    animation: rotate 30s linear infinite;
+}
+
+.orbit-two {
+    width: 225px;
+    height: 225px;
+    border-style: dashed;
+    animation: rotate 45s linear infinite reverse;
+}
+
+.art-star,
+.floating-star {
+    position: absolute;
+    color: var(--gold);
+}
+
+.star-one {
+    top: -5px;
+    left: 10px;
+    font-size: 18px;
+}
+
+.star-two {
+    top: 35px;
+    right: -10px;
+    font-size: 22px;
+}
+
+.star-three {
+    bottom: 15px;
+    left: -20px;
+    font-size: 16px;
+}
+
+.floating-one {
+    top: 15px;
+    right: 5px;
+    font-size: 19px;
+}
+
+.floating-two {
+    bottom: 25px;
+    right: 0;
+    font-size: 23px;
+}
+
+.floating-three {
+    bottom: 5px;
+    left: 10px;
+    font-size: 13px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-indicator span {
+    width: 1px;
+    height: 25px;
+    background: var(--gold);
+    animation: scroll-line 1.6s ease-in-out infinite;
+}
+
+.scroll-indicator p {
+    color: var(--text-muted);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   6. EXPERIENCE SECTION
+========================================= */
+
+.experience-section {
+    position: relative;
+    background: linear-gradient(
+        180deg,
+        rgba(16, 19, 41, 0.1),
+        rgba(16, 19, 41, 0.75)
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-heading {
+    max-width: 620px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-label {
+    margin-bottom: 13px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 6vw, 43px);
+    font-weight: 500;
+}
+
+.section-description {
+    max-width: 480px;
+    margin: 14px auto 0;
+
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+}
+
+.feature-card {
+    min-height: 230px;
+    padding: 28px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--card-background);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* Make Experience cards clickable */
+.feature-card {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Keyboard accessibility */
+.feature-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* Smooth scrolling between sections */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent smooth scrolling for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(232, 190, 117, 0.55);
+    background: rgba(255, 255, 255, 0.065);
+}
+
+
+/* Experience card arrow indicator */
+
+.feature-arrow {
+    position: absolute;
+    top: 17px;
+    right: 19px;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(232, 190, 117, 0.25);
+    border-radius: 50%;
+
+    color: var(--gold);
+    font-size: 19px;
+
+    opacity: 0.65;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        background 0.3s ease;
+}
+
+.feature-card:hover .feature-arrow {
+    transform: translate(3px, -3px);
+    opacity: 1;
+    background: rgba(232, 190, 117, 0.12);
+}
+
+.feature-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* Smooth navigation */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+.feature-icon {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 50%;
+    background: rgba(232, 190, 117, 0.1);
+
+    font-size: 28px;
+}
+
+.feature-card h3 {
+    margin-bottom: 9px;
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.feature-card p {
+    max-width: 270px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.feature-status {
+    margin-top: auto;
+    padding-top: 17px;
+
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   7. FOOTER
+========================================= */
+
+.site-footer {
+    padding: 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.site-footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    text-align: center;
+}
+
+.site-footer p {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.site-footer span {
+    color: var(--gold);
+}
+
+.footer-year {
+    font-size: 10px !important;
+}
+
+
+/* =========================================
+   8. ANIMATIONS
+========================================= */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes scroll-line {
+    0%, 100% {
+        transform: scaleY(0.6);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   9. TABLET RESPONSIVENESS
+========================================= */
+
+@media (min-width: 600px) {
+
+    .hero {
+        min-height: 780px;
+    }
+
+    .hero-art {
+        width: 260px;
+        height: 260px;
+    }
+
+    .art-circle {
+        width: 145px;
+        height: 145px;
+    }
+
+    .art-cake {
+        font-size: 72px;
+    }
+
+    .orbit-one {
+        width: 210px;
+        height: 210px;
+    }
+
+    .orbit-two {
+        width: 255px;
+        height: 255px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .section-padding {
+        padding-block: 95px;
+    }
+}
+
+
+/* =========================================
+   10. DESKTOP RESPONSIVENESS
+========================================= */
+
+@media (min-width: 900px) {
+
+    .navbar {
+        min-height: 82px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 850px;
+        padding-top: 80px;
+    }
+
+    .hero-art {
+        margin-top: 60px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .feature-card:last-child {
+        grid-column: auto;
+    }
+
+    .feature-card {
+        min-height: 255px;
+        padding: 35px 25px;
+    }
+
+    .section-padding {
+        padding-block: 110px;
+    }
+
+    .site-footer .container {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   11. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .brand {
+        font-size: 13px;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+        gap: 7px;
+    }
+
+    .eyebrow-line {
+        width: 16px;
+    }
+
+    .primary-button {
+        padding-inline: 17px;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   12. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Sinhala language font */
+body.sinhala-mode {
+    font-family: "Noto Sans Sinhala", sans-serif;
+}
+
+body.sinhala-mode .hero-title,
+body.sinhala-mode .section-heading h2,
+body.sinhala-mode .feature-card h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+}
+
+
+/* =========================================
+   PHASE 3 - CINEMATIC WELCOME EXPERIENCE
+========================================= */
+
+/* Hero section layering */
+
+.hero {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Particle canvas */
+
+.particle-canvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Improve hero content appearance */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-art {
+    position: relative;
+    z-index: 2;
+}
+
+.scroll-indicator {
+    z-index: 2;
+}
+
+/* Enhanced birthday name */
+
+.name-highlight {
+    position: relative;
+
+    text-shadow:
+        0 0 25px rgba(232, 190, 117, 0.12),
+        0 0 55px rgba(232, 190, 117, 0.08);
+}
+
+/* Animated golden line underneath the name */
+
+.name-highlight::after {
+    content: "";
+
+    display: block;
+
+    width: 55%;
+    height: 1px;
+
+    margin: 8px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+
+    animation: golden-line 2.5s ease-in-out infinite;
+}
+
+/* Subtle entrance animation */
+
+.hero-content {
+    animation: cinematic-entrance 1.2s cubic-bezier(
+        0.16,
+        1,
+        0.3,
+        1
+    ) both;
+}
+
+.hero-art {
+    animation: artwork-entrance 1.5s ease both;
+    animation-delay: 0.25s;
+}
+
+/* Decorative cake glow */
+
+.art-circle {
+    animation: cake-glow 4s ease-in-out infinite;
+}
+
+/* Smooth transition overlay */
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    background: var(--background);
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+body.is-entering .page-transition {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* New animations */
+
+@keyframes cinematic-entrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.98);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+
+}
+
+@keyframes artwork-entrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes golden-line {
+
+    0%, 100% {
+        opacity: 0.5;
+        transform: scaleX(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+
+}
+
+@keyframes cake-glow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 25px rgba(232, 190, 117, 0.08),
+            inset 0 0 20px rgba(232, 190, 117, 0.04);
+    }
+
+    50% {
+        box-shadow:
+            0 0 45px rgba(232, 190, 117, 0.2),
+            inset 0 0 30px rgba(232, 190, 117, 0.12);
+    }
+
+}
+
+/* Sinhala name sizing */
+
+body.sinhala-mode .name-highlight {
+    font-size: clamp(36px, 9vw, 72px);
+    line-height: 1.5;
+}
+
+/* Small mobile performance and layout */
+
+@media (max-width: 600px) {
+
+    .particle-canvas {
+        opacity: 0.75;
+    }
+
+    .hero-content {
+        animation-duration: 0.9s;
+    }
+
+    .hero-art {
+        animation-duration: 1.1s;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .particle-canvas {
+        display: none;
+    }
+
+    .hero-content,
+    .hero-art,
+    .art-circle,
+    .name-highlight::after {
+        animation: none !important;
+    }
+
+    .page-transition {
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   PHASE 4 - INTERACTIVE 3D CAKE
+========================================= */
+
+.cake-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(232, 190, 117, 0.07),
+            transparent 60%
+        ),
+        var(--background);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cake-stage {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 380px;
+    margin: 0 auto;
+
+    overflow: hidden;
+    border: 1px solid rgba(232, 190, 117, 0.16);
+    border-radius: 14px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(75, 56, 79, 0.3),
+            rgba(9, 11, 26, 0.95) 72%
+        );
+}
+
+.cake-canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.cake-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+}
+
+.cake-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    background: var(--background);
+    color: var(--gold-light);
+    font-size: 13px;
+}
+
+.cake-loading[hidden] {
+    display: none;
+}
+
+.loading-spinner {
+    width: 34px;
+    height: 34px;
+
+    border: 3px solid rgba(232, 190, 117, 0.2);
+    border-top-color: var(--gold);
+
+    border-radius: 50%;
+    animation: cake-spinner 0.8s linear infinite;
+}
+
+.cake-controls {
+    max-width: 650px;
+    margin: 28px auto 0;
+    text-align: center;
+}
+
+.cake-instruction {
+    margin-bottom: 18px;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.wish-button,
+.relight-button {
+    min-height: 52px;
+    padding: 13px 28px;
+
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+
+    background: linear-gradient(
+        120deg,
+        #E7BD76,
+        #F2D9A6
+    );
+
+    color: #171321;
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 8px 28px rgba(232, 190, 117, 0.13);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.wish-button:hover,
+.relight-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(232, 190, 117, 0.25);
+}
+
+.wish-button:active,
+.relight-button:active {
+    transform: scale(0.97);
+}
+
+.wish-button-icon {
+    margin-right: 8px;
+}
+
+.wish-button[hidden],
+.relight-button[hidden],
+.birthday-wish[hidden] {
+    display: none;
+}
+
+.relight-button {
+    background: transparent;
+    color: var(--gold-light);
+}
+
+.birthday-wish {
+    margin: 32px auto 0;
+    padding: 25px 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    animation: wish-reveal 0.9s ease both;
+}
+
+.birthday-wish h3 {
+    margin: 8px 0 12px;
+
+    color: var(--gold);
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 500;
+}
+
+.birthday-wish p {
+    max-width: 480px;
+    margin: 0 auto;
+
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.wish-decoration {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+/* Confetti */
+
+.confetti-piece {
+    position: absolute;
+    top: -15px;
+    z-index: 5;
+
+    width: 8px;
+    height: 13px;
+
+    border-radius: 2px;
+    pointer-events: none;
+
+    animation: confetti-fall 3s ease-in forwards;
+}
+
+/* Animations */
+
+@keyframes cake-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wish-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate3d(var(--confetti-x), 420px, 0)
+            rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Tablet */
+
+@media (min-width: 600px) {
+    .cake-stage {
+        height: 440px;
+    }
+
+    .cake-controls {
+        margin-top: 35px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 599px) {
+    .cake-stage {
+        height: 330px;
+        border-radius: 9px;
+    }
+
+    .cake-instruction {
+        font-size: 12px;
+    }
+
+    .wish-button,
+    .relight-button {
+        width: min(100%, 290px);
+        min-height: 50px;
+    }
+
+    .birthday-wish {
+        padding: 22px 15px;
+    }
+}
+
+/* Sinhala */
+
+body.sinhala-mode .birthday-wish h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner,
+    .confetti-piece,
+    .birthday-wish {
+        animation: none !important;
+    }
+
+    .wish-button,
+    .relight-button {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   PHASE 5 - FAMILY MEMORY BOOK
+========================================= */
+
+.memory-section {
+    position: relative;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(16, 19, 41, 0.65),
+            rgba(9, 11, 26, 0.95)
+        );
+
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.memory-card {
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(232, 190, 117, 0.55);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Image area */
+
+.memory-image-button {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+    padding: 0;
+
+    border: none;
+    background:
+        radial-gradient(
+            circle,
+            rgba(232, 190, 117, 0.12),
+            rgba(16, 19, 41, 0.9)
+        );
+
+    cursor: zoom-in;
+}
+
+.memory-image-button img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.memory-card:hover .memory-image-button img {
+    transform: scale(1.045);
+}
+
+.photo-zoom {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(232, 190, 117, 0.6);
+    border-radius: 50%;
+
+    background: rgba(9, 11, 26, 0.8);
+    color: var(--gold-light);
+
+    font-size: 20px;
+
+    opacity: 0.9;
+    transition: transform 0.25s ease;
+}
+
+.memory-card:hover .photo-zoom {
+    transform: scale(1.1);
+}
+
+/* Missing image placeholder */
+
+.memory-card.photo-missing .memory-image-button img {
+    display: none;
+}
+
+.memory-card.photo-missing .memory-image-button::before {
+    content: "📷";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--gold);
+    font-size: 45px;
+}
+
+.memory-card.photo-missing .photo-zoom {
+    display: none;
+}
+
+/* Caption */
+
+.memory-caption {
+    position: relative;
+    padding: 20px 20px 23px;
+}
+
+.memory-number {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.memory-caption h3 {
+    margin-bottom: 7px;
+
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.memory-caption p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Closing message */
+
+.memory-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 45px;
+    text-align: center;
+}
+
+.memory-footer span {
+    color: var(--gold);
+    font-size: 15px;
+}
+
+.memory-footer p {
+    color: var(--text-light);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* =========================================
+   FULL-SCREEN PHOTO VIEWER
+========================================= */
+
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 55px 55px 30px;
+
+    background: rgba(3, 4, 12, 0.96);
+    backdrop-filter: blur(12px);
+
+    animation: viewer-appear 0.25s ease both;
+}
+
+.photo-viewer[hidden] {
+    display: none;
+}
+
+body.viewer-open {
+    overflow: hidden;
+}
+
+.viewer-content {
+    width: 100%;
+    max-width: 900px;
+    max-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.viewer-content img {
+    display: block;
+
+    max-width: 100%;
+    max-height: min(65vh, 650px);
+
+    object-fit: contain;
+
+    border: 1px solid rgba(232, 190, 117, 0.35);
+    border-radius: 5px;
+
+    box-shadow: 0 15px 55px rgba(0, 0, 0, 0.45);
+}
+
+.viewer-caption {
+    width: 100%;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.viewer-caption h3 {
+    color: var(--gold-light);
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.viewer-caption p {
+    margin-top: 5px;
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.viewer-counter {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* Viewer buttons */
+
+.viewer-close,
+.viewer-nav {
+    position: absolute;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(232, 190, 117, 0.35);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--gold-light);
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.viewer-close:hover,
+.viewer-nav:hover {
+    background: rgba(232, 190, 117, 0.18);
+}
+
+.viewer-close {
+    top: 20px;
+    right: 22px;
+
+    width: 45px;
+    height: 45px;
+
+    font-size: 30px;
+}
+
+.viewer-nav {
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 45px;
+    height: 45px;
+
+    font-size: 17px;
+}
+
+.viewer-previous {
+    left: 15px;
+}
+
+.viewer-next {
+    right: 15px;
+}
+
+@keyframes viewer-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Tablet */
+
+@media (min-width: 600px) {
+    .memory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .memory-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .memory-card:last-child .memory-image-button {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 900px) {
+    .memory-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .memory-card:last-child {
+        grid-column: auto;
+    }
+
+    .memory-card:last-child .memory-image-button {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+    .memory-grid {
+        gap: 18px;
+    }
+
+    .memory-caption {
+        padding: 17px 16px 20px;
+    }
+
+    .memory-caption h3 {
+        font-size: 19px;
+    }
+
+    .photo-viewer {
+        padding: 65px 12px 25px;
+    }
+
+    .viewer-content img {
+        max-height: 55vh;
+    }
+
+    .viewer-nav {
+        top: auto;
+        bottom: 15px;
+        transform: none;
+    }
+
+    .viewer-previous {
+        left: calc(50% - 55px);
+    }
+
+    .viewer-next {
+        right: calc(50% - 55px);
+    }
+
+    .viewer-caption {
+        margin-bottom: 48px;
+    }
+}
+
+/* Sinhala */
+
+body.sinhala-mode .memory-caption h3,
+body.sinhala-mode .viewer-caption h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .memory-card,
+    .memory-image-button img,
+    .photo-viewer {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+
+
+
+/* =========================================
+   PHASE 6 - PERSONAL BIRTHDAY LETTER
+========================================= */
+
+.letter-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(16, 19, 41, 0.28), rgba(9, 11, 26, 0));
+}
+
+.letter-envelope-wrap {
+    width: min(100%, 720px);
+    margin: 38px auto 0;
+}
+
+.letter-envelope {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(232, 190, 117, 0.35);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #24203a, #12152b 70%);
+    box-shadow: 0 24px 65px rgba(0, 0, 0, 0.28);
+    isolation: isolate;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 58%;
+    background: linear-gradient(145deg, #40324b, #24213a);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.7s ease, opacity 0.5s ease;
+    z-index: 2;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: auto 0 0;
+    height: 58%;
+    background: linear-gradient(35deg, #17182f, #30243b);
+    clip-path: polygon(0 100%, 0 0, 50% 78%, 100% 0, 100% 100%);
+    z-index: 3;
+}
+
+.wax-seal {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    z-index: 4;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 230, 180, 0.65);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f0d39a, #a87535 75%);
+    color: #fff5d9;
+    font-size: 22px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.letter-open-button {
+    position: relative;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 112px;
+    padding: 12px 21px;
+    border: 1px solid rgba(245, 220, 168, 0.7);
+    border-radius: 999px;
+    background: rgba(9, 11, 26, 0.86);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.letter-open-button:hover {
+    transform: translateY(-2px);
+    background: rgba(232, 190, 117, 0.15);
+}
+
+.letter-button-icon { font-size: 17px; }
+
+.letter-envelope.is-open .envelope-flap {
+    transform: rotateX(180deg);
+    opacity: 0.2;
+}
+
+.letter-envelope.is-open .wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+.letter-paper {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: max-height 0.8s ease, opacity 0.55s ease, transform 0.55s ease;
+}
+
+.letter-paper.is-visible {
+    max-height: 1000px;
+    margin-top: 22px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-paper-inner {
+    position: relative;
+    padding: clamp(25px, 5vw, 48px);
+    border: 1px solid rgba(168, 126, 69, 0.42);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #fffaf0, #f1e4ca);
+    color: #332a25;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+    font-family: Georgia, "Noto Sans Sinhala", serif;
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+.letter-paper-inner p { margin-bottom: 16px; }
+.letter-paper-inner .letter-greeting { color: #76532f; font-weight: 700; }
+.letter-paper-inner .letter-signoff { margin-top: 25px; margin-bottom: 7px; }
+.letter-paper-inner h3 { color: #9a6b32; font-family: var(--font-heading); font-size: clamp(25px, 5vw, 34px); text-align: center; }
+.letter-ornament { margin: 0 auto 22px; color: #b58a4b; text-align: center; }
+.letter-ornament:last-child { margin: 20px auto 0; }
+
+body.sinhala-mode .letter-paper-inner {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    line-height: 2.1;
+}
+
+body.sinhala-mode .letter-paper-inner h3 { font-family: "Noto Sans Sinhala", sans-serif; }
+
+@media (max-width: 480px) {
+    .letter-envelope { min-height: 225px; }
+    .letter-open-button { margin-top: 100px; padding: 11px 17px; font-size: 11px; }
+    .letter-paper-inner { font-size: 13px; line-height: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .envelope-flap, .wax-seal, .letter-open-button, .letter-paper { transition: none !important; }
+}
