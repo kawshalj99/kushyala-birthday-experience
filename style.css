@@ -2042,3 +2042,61 @@ body.sinhala-mode .letter-paper-inner h3 { font-family: "Noto Sans Sinhala", san
 @media (prefers-reduced-motion: reduce) {
     .envelope-flap, .wax-seal, .letter-open-button, .letter-paper { transition: none !important; }
 }
+
+/* Birthday Music Player */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 16px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 40px;
+
+    background: rgba(15, 12, 35, 0.9);
+    color: #ffffff;
+
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.music-player button {
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #d4af37;
+    color: #171329;
+
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.music-player button:hover {
+    transform: scale(1.08);
+}
+
+#musicStatus {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 480px) {
+    .music-player {
+        bottom: 12px;
+        right: 12px;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    #musicStatus {
+        font-size: 10px;
+    }
+}

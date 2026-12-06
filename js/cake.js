@@ -676,6 +676,11 @@ function blowOutCandles() {
 
     candlesExtinguished = true;
 
+    // Play the candle-blowing sound effect.
+    window.dispatchEvent(
+        new Event("birthday:candles-blown-out")
+    );
+
     flames.forEach((flame, index) => {
 
         window.setTimeout(() => {
@@ -698,6 +703,15 @@ function blowOutCandles() {
     birthdayWish.hidden = false;
 
     launchConfetti();
+
+    // Play the celebration sound after the candles go out.
+    window.setTimeout(() => {
+
+        window.dispatchEvent(
+            new Event("birthday:wish-completed")
+        );
+
+    }, 900);
 
 }
 

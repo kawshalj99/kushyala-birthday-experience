@@ -100,7 +100,7 @@
                     <span class="date-star">✦</span>
                 </div>
 
-                <a href="#experience" class="primary-button">
+                <a href="#experience" class="primary-button" data-audio-start>
                     <span data-i18n="enterButton">Explore Your Celebration</span>
                     <span class="button-arrow">→</span>
                 </a>
@@ -939,7 +939,39 @@
     <!-- JavaScript -->
     <script type="module" src="script.js"></script>
 
+    <script type="module" src="js/audio.js"></script>
+
     <div class="page-transition" aria-hidden="true"></div>
+
+    <!-- Birthday Website Audio -->
+<audio id="backgroundMusic"
+       src="assets/audio/background-music.mp3"
+       loop
+       preload="none">
+</audio>
+
+<audio id="candleSound"
+       src="assets/audio/candle-blow.mp3"
+       preload="auto">
+</audio>
+
+<audio id="celebrationSound"
+       src="assets/audio/celebration.mp3"
+       preload="auto">
+</audio>
+
+<!-- Floating Music Player -->
+<div class="music-player" id="musicPlayer">
+    <button id="musicToggle" aria-label="Play or pause music">
+        ▶
+    </button>
+
+    <span id="musicStatus">Play Birthday Music</span>
+
+    <button id="musicMute" aria-label="Mute or unmute music">
+        🔊
+    </button>
+</div>
 
 </body>
 </html>
